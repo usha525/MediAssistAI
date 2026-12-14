@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-slate-200 font-sans antialiased; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  /* ── Cards ── */
+  .card {
+    @apply bg-surface border border-border rounded-2xl shadow-card;
+  }
+  .card-sm {
+    @apply bg-surface border border-border rounded-xl shadow-card;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold
+           transition-all duration-150 select-none cursor-pointer
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn px-5 py-2.5 text-sm bg-primary hover:bg-primary-d text-white shadow-sm
+           hover:shadow-glow active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn px-4 py-2 text-sm bg-white/5 hover:bg-white/10 text-slate-300
+           border border-border hover:border-border2 active:scale-[0.98];
+  }
+  .btn-danger {
+    @apply btn px-4 py-2 text-sm bg-red-500/10 hover:bg-red-500/20
+           text-red-400 border border-red-500/20 hover:border-red-500/40 active:scale-[0.98];
+  }
+  .btn-icon {
+    @apply btn w-9 h-9 p-0 bg-white/5 hover:bg-white/10 text-slate-400
+           border border-border hover:border-border2 rounded-lg;
+  }
+
+  /* ── Inputs ── */
+  .input, .field {
+    @apply w-full px-4 py-2.5 text-sm bg-surface2 border border-border rounded-xl
+           text-slate-100 placeholder-slate-500
+           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/60
+           transition-all duration-150;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px]
+           font-bold uppercase tracking-wider border;
+  }
+  .badge-green  { @apply badge bg-success/10  text-success  border-success/20; }
+  .badge-red    { @apply badge bg-primary/10  text-primary  border-primary/20; }
+  .badge-amber  { @apply badge bg-warning/10  text-warning  border-warning/20; }
+  .badge-blue   { @apply badge bg-accent/10   text-accent   border-accent/20; }
+  .badge-gray   { @apply badge bg-white/5     text-slate-400 border-border; }
+
+  /* ── Section label ── */
+  .section-label {
+    @apply text-[10px] font-bold uppercase tracking-widest text-subtle;
+  }
+
+  /* ── Markdown output ── */
+  .md p           { @apply mb-2 last:mb-0 leading-relaxed text-slate-300; }
+  .md ul          { @apply list-disc list-outside pl-4 mb-2 space-y-1 text-slate-300; }
+  .md ol          { @apply list-decimal list-outside pl-4 mb-2 space-y-1 text-slate-300; }
+  .md li          { @apply leading-relaxed; }
+  .md strong      { @apply font-semibold text-slate-100; }
+  .md em          { @apply italic text-slate-400; }
+  .md h1,.md h2,.md h3 { @apply font-bold text-slate-100 mt-4 mb-1 first:mt-0; }
+  .md h1          { @apply text-base; }
+  .md h2          { @apply text-sm; }
+  .md h3          { @apply text-sm; }
+  .md hr          { @apply border-border my-3; }
+  .md code        { @apply bg-surface2 px-1.5 py-0.5 rounded text-xs font-mono text-cyan-300; }
+  .md pre         { @apply bg-surface2 border border-border p-3 rounded-xl text-xs overflow-x-auto mb-2; }
+  .md blockquote  { @apply border-l-2 border-primary/50 pl-3 text-slate-400 italic my-2; }
+  .md a           { @apply text-accent underline underline-offset-2 hover:text-indigo-300; }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #334155; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ── Smooth page transitions ── */
+.page-enter { animation: slideUp 0.3s cubic-bezier(0.16,1,0.3,1); }

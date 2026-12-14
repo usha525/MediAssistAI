@@ -1,0 +1,6 @@
+Flask
+Flask-CORS
+Flask-SQLAlchemy
+python-dotenv
+google-genai>=1.0.0
+Pillow
